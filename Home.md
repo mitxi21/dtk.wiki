@@ -1,4 +1,4 @@
-Salesforce DX
+# Salesforce DX
 
 https://developer.salesforce.com/platform/dx
 
@@ -9,13 +9,15 @@ NPM installer can be found on: https://nodejs.org/en/
 Once installed open a console and run the following commands:
 
 npm install sfdx-cli@7 --global
-DTK
+
+# DTK
 
 Download the DTK standalone application: 
 
 For troubleshooting run DTK with console using this: 
 
 DTK script example to load CustomSettingsMigration object:
+
 `SOURCE|SOQLQUERY|"select Id, Name from Profile"|ProfileSource.csv`
 `TARGET|SOQLQUERY|"select Id, Name from Profile"|ProfileTarget.csv`
 `SOURCE|SOQLQUERY|"select Id, Name from Organization"|OrganizationSource.csv`
