@@ -12,9 +12,9 @@ npm install sfdx-cli@7 --global
 
 # DTK
 
-Download the DTK standalone application: 
+Download the DTK standalone application: [DTK](https://github.com/mitxi21/dtk/blob/master/bin/dtk.exe)
 
-For troubleshooting run DTK with console using this: 
+For troubleshooting run DTK with console using this: [DTK with console](https://github.com/mitxi21/dtk/blob/master/bin/dtk_ts.exe)
 
 DTK script example to load CustomSettingsMigration object:
 
