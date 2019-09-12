@@ -1,3 +1,7 @@
+# Summary
+
+DTK is a standalone application written in Python relying on Salesforce DX. It takes advantage of the powerful commands provided in SFDX to ease the process of retrieving and deploying days and metadata between Salesforce organizations and their sandboxes.
+
 # Salesforce DX
 
 https://developer.salesforce.com/platform/dx
