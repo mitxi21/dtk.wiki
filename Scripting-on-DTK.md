@@ -1,20 +1,41 @@
-<div id="page">
+DTK is able to execute scripts, this makes it a very powerful tool for the industrialization of processes. DTK interprets its own scripting language.  
+  
 
-<div id="main" class="aui-page-panel">
+*   **Each line can contain one instruction.**  
+      
+    
+*   The **SOURCE** and **TARGET** keywords refer to the sandboxes you have selected in the fields in the Retrieve and Deploy windows. There are instructions that are oriented to an environment, if you put SOURCE in the instruction, it will be to the environment that is selected in the Source field.  
+      
+    
+*   All fields <file\_name> or <file> will search in the current workspace. If the file is inside a folder, this field accepts route input: Example: _CustomSettingsMigration\\CustomsettingsMigration.csv_  
+      
+    
+*   If the script is going to be included as Pre Script or Post Script and used in a Deploy from GIT then it can reference the repository root folder with **{gitroot}.** Example: _{gitroot}CustomSettingsMigration\\CustomsettingsMigration.csv_  
+      
+    
+*   Some instrucctions needs keywords along them so they can be identified by DTK this works will be in CAPS. We will name the variables as <variable\_name> so you can distinguish them from keywords.  
+      
+    
+*   Script lines can be commented using "--" and DTK will ignore them
 
-<div id="main-header">
+  
 
-<div id="breadcrumb-section">1\. <span>[DTK](index.html)</span> 2\. <span>[Deployment Tool Kit](Deployment-Tool-Kit_309660126.html)</span></div>
+  
 
-# <span id="title-text">DTK : Scripting on DTK</span></div>
+The available instructions are the following:
 
-<div id="content" class="view">
+**1. File processing:**
+-----------------------
 
-<div id="main-content" class="wiki-content group">DTK is able to execute scripts, this makes it a very powerful tool for the industrialization of processes. DTK interprets its own scripting language. * **Each line can contain one instruction.** * The **SOURCE** and **TARGET** keywords refer to the sandboxes you have selected in the fields in the Retrieve and Deploy windows. There are instructions that are oriented to an environment, if you put SOURCE in the instruction, it will be to the environment that is selected in the Source field. * All fields <file_name>or <file>will search in the current workspace. If the file is inside a folder, this field accepts route input: Example: _CustomSettingsMigration\CustomsettingsMigration.csv_ * If the script is going to be included as Pre Script or Post Script and used in a Deploy from GIT then it can reference the repository root folder with **{gitroot}.** Example: _{gitroot}CustomSettingsMigration\CustomsettingsMigration.csv_ * Some instrucctions needs keywords along them so they can be identified by DTK this works will be in CAPS. We will name the variables as <variable_name>so you can distinguish them from keywords. * Script lines can be commented using "--" and DTK will ignore them The available instructions are the following: ## **1. File processing:** ## **REPLACE:** The purpose of this instruction is to replace information from column <replace_column>of <replace_file>with information from column <replace_column>of <target_compare_file>, but only when <replace column="">of <replace_file>and <source_compare_file>match, and <match_column>of <source_compare_file>and <target_compare_file>match as well.
+  
+**REPLACE:**
+---------------
 
-<div class="code panel pdl" style="border-width: 1px;">
+The purpose of this instruction is to replace information from column <replace\_column> of <replace\_file> with information from column <replace\_column> of <target\_compare\_file>, but only when <replace column> of <replace\_file> and <source\_compare\_file> match, and <match\_column> of <source\_compare\_file> and <target\_compare\_file> match as well.
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**Replace structure**</div>
+  
+
+**Replace structure**
 
 <div class="codeContent panelContent pdl">
 
