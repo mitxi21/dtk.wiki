@@ -1,13 +1,28 @@
-DTK : DTK Premade Scripts  
+<div id="page">
 
-1.  [DTK](index.html)
-2.  [Deployment Tool Kit](Deployment-Tool-Kit_309660126.html)
-3.  [Scripting on DTK](Scripting-on-DTK_309660166.html)
+<div id="main" class="aui-page-panel">
 
-DTK : DTK Premade Scripts
-=========================
+<div id="main-header">
 
-/\*<!\[CDATA\[\*/ div.rbtoc1587642560356 {padding: 0px;} div.rbtoc1587642560356 ul {list-style: disc;margin-left: 0px;} div.rbtoc1587642560356 li {margin-left: 0px;padding-left: 0px;} /\*\]\]>\*/
+<div id="breadcrumb-section">
+
+1.  <span>[DTK](index.html)</span>
+2.  <span>[Deployment Tool Kit](Deployment-Tool-Kit_309660126.html)</span>
+3.  <span>[Scripting on DTK](Scripting-on-DTK_309660166.html)</span>
+
+</div>
+
+# <span id="title-text">DTK : DTK Premade Scripts</span>
+
+</div>
+
+<div id="content" class="view">
+
+<div id="main-content" class="wiki-content group">
+
+<style type="text/css">/*<![CDATA[*/ div.rbtoc1587642560356 {padding: 0px;} div.rbtoc1587642560356 ul {list-style: disc;margin-left: 0px;} div.rbtoc1587642560356 li {margin-left: 0px;padding-left: 0px;} /*]]>*/</style>
+
+<div class="toc-macro rbtoc1587642560356">
 
 *   [GIT Custom Settings Migration on Deploy:](#DTKPremadeScripts-GITCustomSettingsMigrationonDeploy:)
 *   [Standalone Custom Settings Migration:](#DTKPremadeScripts-StandaloneCustomSettingsMigration:)
@@ -17,10 +32,11 @@ DTK : DTK Premade Scripts
 *   [Custom Script](#DTKPremadeScripts-CustomScript)
 *   [Rename Picklist API/Values](#DTKPremadeScripts-RenamePicklistAPI/Values)
 
+</div>
+
 In this section you can find com scripts templates used for automatization of OCE releases tasks.
 
-GIT Custom Settings Migration on Deploy:
-----------------------------------------
+## GIT Custom Settings Migration on Deploy:
 
 This script can be added to the _**PostReleaseScript**._ It will deploy the Custom Settings contained in a CustomSettingsMigration.csv file in the GIT repository of the project.
 
@@ -34,22 +50,36 @@ CustomSettingsMigration.csv must be in csv comma separated format, with double q
 
 In case the route to the csv file changes, just update those references.
 
-**GIT Custom Settings Migration**
+<div class="code panel pdl" style="border-width: 1px;">
 
-SOURCE|SOQLQUERY|"select Id, Name from Profile"|ProfileSource.csv
+<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**GIT Custom Settings Migration**</div>
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SOURCE|SOQLQUERY|"select Id, Name from Profile"|ProfileSource.csv
 TARGET|SOQLQUERY|"select Id, Name from Profile"|ProfileTarget.csv
 SOURCE|SOQLQUERY|"select Id, Name from Organization"|OrganizationSource.csv
 TARGET|SOQLQUERY|"select Id, Name from Organization"|OrganizationTarget.csv
 SOURCE|SOQLQUERY|"select Id, DeveloperName, SobjectType from RecordType"|RecordTypeSource.csv
 TARGET|SOQLQUERY|"select Id, DeveloperName, SobjectType from RecordType"|RecordTypeTarget.csv
-TARGET|SOQLQUERY|"select Id from OCE\_\_CustomSettingsMigration\_\_c"|CustomSettingsToDelete.csv
-TARGET|BULKDELETE|OCE\_\_CustomSettingsMigration\_\_c|CustomSettingsToDelete.csv|3
-FILE|REPLACE|{gitroot}CustomSettingsMigration\\CustomsettingsMigration.csv|ProfileSource.csv|ProfileTarget.csv|Id|Name
-FILE|REPLACE|{gitroot}CustomSettingsMigration\\CustomsettingsMigration.csv|OrganizationSource.csv|OrganizationTarget.csv|Id|Name
-FILE|REPLACE|{gitroot}CustomSettingsMigration\\CustomsettingsMigration.csv|RecordTypeSource.csv|RecordTypeTarget.csv|Id|DeveloperName+SobjectType
-TARGET|BULKUPSERT|OCE\_\_CustomSettingsMigration\_\_c|{gitroot}CustomSettingsMigration\\CustomSettingsMigration.csv
+TARGET|SOQLQUERY|"select Id from OCE__CustomSettingsMigration__c"|CustomSettingsToDelete.csv
+TARGET|BULKDELETE|OCE__CustomSettingsMigration__c|CustomSettingsToDelete.csv|3
+FILE|REPLACE|{gitroot}CustomSettingsMigration\CustomsettingsMigration.csv|ProfileSource.csv|ProfileTarget.csv|Id|Name
+FILE|REPLACE|{gitroot}CustomSettingsMigration\CustomsettingsMigration.csv|OrganizationSource.csv|OrganizationTarget.csv|Id|Name
+FILE|REPLACE|{gitroot}CustomSettingsMigration\CustomsettingsMigration.csv|RecordTypeSource.csv|RecordTypeTarget.csv|Id|DeveloperName+SobjectType
+TARGET|BULKUPSERT|OCE__CustomSettingsMigration__c|{gitroot}CustomSettingsMigration\CustomSettingsMigration.csv</pre>
+
+</div>
+
+</div>
+
+<div class="confluence-information-macro confluence-information-macro-information">
 
 Step by step
+
+<span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span>
+
+<div class="confluence-information-macro-body">
 
 1.  Query Profile, Organization and RecordType Ids from SOURCE and TARGET environments.
 2.  Query TARGET CustomSettingsMigration table.
@@ -57,8 +87,11 @@ Step by step
 4.  Replace SOURCE Ids with TARGET Ids in the CSV File from GIT, using as reference and matching info the one obtained in (1)
 5.  Insert the CustomSettingsMigration csv into TARGET environment.
 
-Standalone Custom Settings Migration:
--------------------------------------
+</div>
+
+</div>
+
+## Standalone Custom Settings Migration:
 
 This script is prepared to be used in the Script tab in DTK.
 
@@ -66,36 +99,39 @@ This script is just the same as GIT Custom Settings Migration but with a route p
 
 Before executing it, the file CustomSettingsMigration.csv must be added to the workspace, user can do that with the "File" browse button that is available on the window.
 
-  
+<div class="code panel pdl" style="border-width: 1px;">
 
-**Standalone Custom Settings Migration**
+<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**Standalone Custom Settings Migration**</div>
 
-SOURCE|SOQLQUERY|"select Id, Name from Profile"|ProfileSource.csv
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SOURCE|SOQLQUERY|"select Id, Name from Profile"|ProfileSource.csv
 TARGET|SOQLQUERY|"select Id, Name from Profile"|ProfileTarget.csv
 SOURCE|SOQLQUERY|"select Id, Name from Organization"|OrganizationSource.csv
 TARGET|SOQLQUERY|"select Id, Name from Organization"|OrganizationTarget.csv
 SOURCE|SOQLQUERY|"select Id, DeveloperName, SobjectType from RecordType"|RecordTypeSource.csv
 TARGET|SOQLQUERY|"select Id, DeveloperName, SobjectType from RecordType"|RecordTypeTarget.csv
-TARGET|SOQLQUERY|"select Id from OCE\_\_CustomSettingsMigration\_\_c"|CustomSettingsToDelete.csv
-TARGET|BULKDELETE|OCE\_\_CustomSettingsMigration\_\_c|CustomSettingsToDelete.csv|3
+TARGET|SOQLQUERY|"select Id from OCE__CustomSettingsMigration__c"|CustomSettingsToDelete.csv
+TARGET|BULKDELETE|OCE__CustomSettingsMigration__c|CustomSettingsToDelete.csv|3
 FILE|REPLACE|CustomsettingsMigration.csv|ProfileSource.csv|ProfileTarget.csv|Id|Name
 FILE|REPLACE|CustomsettingsMigration.csv|OrganizationSource.csv|OrganizationTarget.csv|Id|Name
 FILE|REPLACE|CustomsettingsMigration.csv|RecordTypeSource.csv|RecordTypeTarget.csv|Id|DeveloperName+SobjectType
-TARGET|BULKUPSERT|OCE\_\_CustomSettingsMigration\_\_c|CustomsettingsMigration.csv|Id|3
+TARGET|BULKUPSERT|OCE__CustomSettingsMigration__c|CustomsettingsMigration.csv|Id|3</pre>
 
-  
+</div>
 
-Standalone Update UniqueIntegrationIds of Ratings:
---------------------------------------------------
+</div>
 
-This script will update the UniqueIntegrationIds of the three rating related objects in OCE: OCE\_\_Rating\_\_c, OCE\_\_RatingLayout\_\_c, and OCE\_\_RatingLayoutSource\_\_c, using as values
+## Standalone Update UniqueIntegrationIds of Ratings:
 
-OCE\_\_Rating\_\_c → **OCE\_\_FieldName\_\_c or Name (depending which one is filled)  
+This script will update the UniqueIntegrationIds of the three rating related objects in OCE: OCE__Rating__c, OCE__RatingLayout__c, and OCE__RatingLayoutSource__c, using as values
+
+OCE__Rating__c → **OCE__FieldName__c or Name (depending which one is filled)  
 **
 
-OCE\_\_RatingLayout\_\_c → **OCE\_\_MetadataName\_\_c**
+OCE__RatingLayout__c → **OCE__MetadataName__c**
 
-OCE\_\_RatingLayoutItem\_\_c → OCE\_\_Rating\_\_r.**OCE\_\_FieldName\_\_c** (or **Name**) + OCE\_\_RatingLayout\_\_r.**OCE\_\_MetadataName\_\_c**
+OCE__RatingLayoutItem__c → OCE__Rating__r.**OCE__FieldName__c** (or **Name**) + OCE__RatingLayout__r.**OCE__MetadataName__c**
 
 This script is prepared to be used in the Script tab in DTK.
 
@@ -103,132 +139,202 @@ Prior to executing this script in a environment that has been used for develomen
 
 Save this code in a file called: UpdateUniqueIntegrationIdsOnRatings.apex
 
-List<OCE\_\_Rating\_\_c> ratingList = new List<OCE\_\_Rating\_\_c> (\[select Id, Name, OCE\_\_FieldName\_\_c, OCE\_\_MetadataName\_\_c, OCE\_\_UniqueIntegrationID\_\_c from OCE\_\_Rating\_\_c\]);
-for (OCE\_\_Rating\_\_c record : ratingList) {
-    if (record.OCE\_\_FieldName\_\_c == null)    {
-        record.OCE\_\_UniqueIntegrationID\_\_c = record.OCE\_\_MetadataName\_\_c;
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">List<OCE__Rating__c> ratingList = new List<OCE__Rating__c> ([select Id, Name, OCE__FieldName__c, OCE__MetadataName__c, OCE__UniqueIntegrationID__c from OCE__Rating__c]);
+for (OCE__Rating__c record : ratingList) {
+    if (record.OCE__FieldName__c == null)    {
+        record.OCE__UniqueIntegrationID__c = record.OCE__MetadataName__c;
     }
     else {
-        string str = record.OCE\_\_FieldName\_\_c + '\_' + record.OCE\_\_MetadataName\_\_c;
+        string str = record.OCE__FieldName__c + '_' + record.OCE__MetadataName__c;
         if (str.length() > 99)
         {
             str = str.substring(0, 99);
         }
-        record.OCE\_\_UniqueIntegrationID\_\_c = str;
+        record.OCE__UniqueIntegrationID__c = str;
     }
 }
 upsert ratingList;
-  
-List<OCE\_\_RatingLayout\_\_c> ratingLayoutList = new List<OCE\_\_RatingLayout\_\_c> (\[select Id, OCE\_\_MetadataName\_\_c, OCE\_\_UniqueIntegrationID\_\_c from OCE\_\_RatingLayout\_\_c\]);
-for (OCE\_\_RatingLayout\_\_c record : ratingLayoutList) {
-    string str = record.OCE\_\_MetadataName\_\_c;
+
+List<OCE__RatingLayout__c> ratingLayoutList = new List<OCE__RatingLayout__c> ([select Id, OCE__MetadataName__c, OCE__UniqueIntegrationID__c from OCE__RatingLayout__c]);
+for (OCE__RatingLayout__c record : ratingLayoutList) {
+    string str = record.OCE__MetadataName__c;
     if (str.length() > 99)
     {
         str = str.substring(0, 99);
     }
-    record.OCE\_\_UniqueIntegrationID\_\_c = str;
+    record.OCE__UniqueIntegrationID__c = str;
 }
 upsert ratingLayoutList;
-  
-List<OCE\_\_RatingLayoutItem\_\_c> ratingLayoutItemList = new List<OCE\_\_RatingLayoutItem\_\_c> (\[select Id, OCE\_\_Rating\_\_r.OCE\_\_UniqueIntegrationID\_\_c, OCE\_\_RatingLayout\_\_r.OCE\_\_UniqueIntegrationID\_\_c, OCE\_\_UniqueIntegrationID\_\_c from OCE\_\_RatingLayoutItem\_\_c\]);
-for (OCE\_\_RatingLayoutItem\_\_c record : ratingLayoutItemList) {
-    string str = record.OCE\_\_Rating\_\_r.OCE\_\_UniqueIntegrationID\_\_c + '\_' + record.OCE\_\_RatingLayout\_\_r.OCE\_\_UniqueIntegrationID\_\_c;
+
+List<OCE__RatingLayoutItem__c> ratingLayoutItemList = new List<OCE__RatingLayoutItem__c> ([select Id, OCE__Rating__r.OCE__UniqueIntegrationID__c, OCE__RatingLayout__r.OCE__UniqueIntegrationID__c, OCE__UniqueIntegrationID__c from OCE__RatingLayoutItem__c]);
+for (OCE__RatingLayoutItem__c record : ratingLayoutItemList) {
+    string str = record.OCE__Rating__r.OCE__UniqueIntegrationID__c + '_' + record.OCE__RatingLayout__r.OCE__UniqueIntegrationID__c;
     if (str.length() > 99)
     {
         str = str.substring(0, 99);
     }
-    record.OCE\_\_UniqueIntegrationID\_\_c = str;
+    record.OCE__UniqueIntegrationID__c = str;
 }
-upsert ratingLayoutItemList;
+upsert ratingLayoutItemList;</pre>
+
+</div>
+
+</div>
 
 Then run the following script to update the Unique Integration Ids and extract the csv files to be included in the release script:
 
-**Update UniqueIntegrationIds of Ratings**
+<div class="code panel pdl" style="border-width: 1px;">
 
-\--FIRST PROVIDE THE FILE USING THE FILE BROWSE BUTTON: This will copy the apex file into the workspace
+<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**Update UniqueIntegrationIds of Ratings**</div>
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">--FIRST PROVIDE THE FILE USING THE FILE BROWSE BUTTON: This will copy the apex file into the workspace
 SOURCE|APEXEXECUTE|UpdateUniqueIntegrationIdsOnRatings.apex
 --EXTRACT
-SOURCE|SOQLQUERY|"select Name, OCE\_\_FieldName\_\_c, OCE\_\_MetadataName\_\_c, OCE\_\_JsonData\_\_c, OCE\_\_JsonMetadata\_\_c, OCE\_\_Label\_\_c, OCE\_\_MaxValueField\_\_c, OCE\_\_MetricType\_\_c,  OCE\_\_PotentialField\_\_c, OCE\_\_RatingType\_\_c, OCE\_\_ShowPercentageChange\_\_c, OCE\_\_ShowRelativeDate\_\_c, OCE\_\_UniqueIntegrationID\_\_c from OCE\_\_Rating\_\_c"|Rating.csv
-SOURCE|SOQLQUERY|"select Name, OCE\_\_MetadataName\_\_c, OCE\_\_Status\_\_c, OCE\_\_UniqueIntegrationID\_\_c from OCE\_\_RatingLayout\_\_c"|RatingLayout.csv
-SOURCE|SOQLQUERY|"select OCE\_\_RatingLayout\_\_r.OCE\_\_UniqueIntegrationID\_\_c, OCE\_\_Column\_\_c, OCE\_\_Height\_\_c, OCE\_\_RatingType\_\_c, OCE\_\_Rating\_\_r.OCE\_\_UniqueIntegrationID\_\_c, OCE\_\_Row\_\_c, OCE\_\_UniqueIntegrationID\_\_c, OCE\_\_Width\_\_c from OCE\_\_RatingLayoutItem\_\_c"|RatingLayoutItem.csv
+SOURCE|SOQLQUERY|"select Name, OCE__FieldName__c, OCE__MetadataName__c, OCE__JsonData__c, OCE__JsonMetadata__c, OCE__Label__c, OCE__MaxValueField__c, OCE__MetricType__c,  OCE__PotentialField__c, OCE__RatingType__c, OCE__ShowPercentageChange__c, OCE__ShowRelativeDate__c, OCE__UniqueIntegrationID__c from OCE__Rating__c"|Rating.csv
+SOURCE|SOQLQUERY|"select Name, OCE__MetadataName__c, OCE__Status__c, OCE__UniqueIntegrationID__c from OCE__RatingLayout__c"|RatingLayout.csv
+SOURCE|SOQLQUERY|"select OCE__RatingLayout__r.OCE__UniqueIntegrationID__c, OCE__Column__c, OCE__Height__c, OCE__RatingType__c, OCE__Rating__r.OCE__UniqueIntegrationID__c, OCE__Row__c, OCE__UniqueIntegrationID__c, OCE__Width__c from OCE__RatingLayoutItem__c"|RatingLayoutItem.csv</pre>
+
+</div>
+
+</div>
+
+<div class="confluence-information-macro confluence-information-macro-information">
 
 Step by step
+
+<span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span>
+
+<div class="confluence-information-macro-body">
 
 1.  Update Unique Integration Ids using the apex anonymous execution script.
 2.  Extract the csv files to be part of the release.
 
-![](attachments/309660167/309660168.png)
+</div>
 
-Account filters extraction
---------------------------
+</div>
 
-The script will update the OCE\_\_UniqueIntegrationID\_\_c and then it will export the different object records in the csv files.
+<span class="confluence-embedded-file-wrapper">![](attachments/309660167/309660168.png)</span>
+
+## Account filters extraction
+
+The script will update the OCE__UniqueIntegrationID__c and then it will export the different object records in the csv files.
 
 Save this code in a file called: UpdateUniqueIntegrationIdsOnAccountFilters.apex
 
-List<OCE\_\_AccountFilter\_\_c> accountFilterList = new List<OCE\_\_AccountFilter\_\_c> (\[select ID,OCE\_\_UniqueIntegrationID\_\_c from OCE\_\_AccountFilter\_\_c where OCE\_\_UniqueIntegrationID\_\_c = ''\]);
-for (OCE\_\_AccountFilter\_\_c record : accountFilterList) {
-    record.OCE\_\_UniqueIntegrationID\_\_c = record.ID;
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">List<OCE__AccountFilter__c> accountFilterList = new List<OCE__AccountFilter__c> ([select ID,OCE__UniqueIntegrationID__c from OCE__AccountFilter__c where OCE__UniqueIntegrationID__c = '']);
+for (OCE__AccountFilter__c record : accountFilterList) {
+    record.OCE__UniqueIntegrationID__c = record.ID;
 }
 upsert accountFilterList;
 
-List<OCE\_\_AccountFilterSObject\_\_c> accountFilterSObjectList = new List<OCE\_\_AccountFilterSObject\_\_c> (\[select ID,OCE\_\_ACCOUNTFILTER\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C,OCE\_\_UNIQUEINTEGRATIONID\_\_C from OCE\_\_AccountFilterSObject\_\_c where OCE\_\_ACCOUNTFILTER\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C <> '' and OCE\_\_UNIQUEINTEGRATIONID\_\_C = ''\]);
-for (OCE\_\_AccountFilterSObject\_\_c record : accountFilterSObjectList) {
-    record.OCE\_\_UniqueIntegrationID\_\_c = record.ID;
+List<OCE__AccountFilterSObject__c> accountFilterSObjectList = new List<OCE__AccountFilterSObject__c> ([select ID,OCE__ACCOUNTFILTER__R.OCE__UNIQUEINTEGRATIONID__C,OCE__UNIQUEINTEGRATIONID__C from OCE__AccountFilterSObject__c where OCE__ACCOUNTFILTER__R.OCE__UNIQUEINTEGRATIONID__C <> '' and OCE__UNIQUEINTEGRATIONID__C = '']);
+for (OCE__AccountFilterSObject__c record : accountFilterSObjectList) {
+    record.OCE__UniqueIntegrationID__c = record.ID;
 }
 upsert accountFilterSObjectList;
 
-List<OCE\_\_AccountFilterCriteria\_\_c> accountFilterCriteriaList = new List<OCE\_\_AccountFilterCriteria\_\_c> (\[select ID,OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C,OCE\_\_UNIQUEINTEGRATIONID\_\_C from OCE\_\_AccountFilterCriteria\_\_c where OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C <> '' and OCE\_\_UNIQUEINTEGRATIONID\_\_C = ''\]);
-for (OCE\_\_AccountFilterCriteria\_\_c record : accountFilterCriteriaList) {
-    record.OCE\_\_UniqueIntegrationID\_\_c = record.ID;
+List<OCE__AccountFilterCriteria__c> accountFilterCriteriaList = new List<OCE__AccountFilterCriteria__c> ([select ID,OCE__ACCOUNTFILTERSOBJECT__R.OCE__UNIQUEINTEGRATIONID__C,OCE__UNIQUEINTEGRATIONID__C from OCE__AccountFilterCriteria__c where OCE__ACCOUNTFILTERSOBJECT__R.OCE__UNIQUEINTEGRATIONID__C <> '' and OCE__UNIQUEINTEGRATIONID__C = '']);
+for (OCE__AccountFilterCriteria__c record : accountFilterCriteriaList) {
+    record.OCE__UniqueIntegrationID__c = record.ID;
 }
 upsert accountFilterCriteriaList;
 
-List<OCE\_\_AccountFilterColumn\_\_c> accountFilterColumnList = new List<OCE\_\_AccountFilterColumn\_\_c> (\[select ID,OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C,OCE\_\_UNIQUEINTEGRATIONID\_\_C from OCE\_\_AccountFilterColumn\_\_c where OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C <> '' and OCE\_\_UNIQUEINTEGRATIONID\_\_C = ''\]);
-for (OCE\_\_AccountFilterColumn\_\_c record : accountFilterColumnList) {
-    record.OCE\_\_UniqueIntegrationID\_\_c = record.ID;
+List<OCE__AccountFilterColumn__c> accountFilterColumnList = new List<OCE__AccountFilterColumn__c> ([select ID,OCE__ACCOUNTFILTERSOBJECT__R.OCE__UNIQUEINTEGRATIONID__C,OCE__UNIQUEINTEGRATIONID__C from OCE__AccountFilterColumn__c where OCE__ACCOUNTFILTERSOBJECT__R.OCE__UNIQUEINTEGRATIONID__C <> '' and OCE__UNIQUEINTEGRATIONID__C = '']);
+for (OCE__AccountFilterColumn__c record : accountFilterColumnList) {
+    record.OCE__UniqueIntegrationID__c = record.ID;
 }
-upsert accountFilterColumnList;
+upsert accountFilterColumnList;</pre>
+
+</div>
+
+</div>
 
 Then run the following script to update the Unique Integration Ids and extract the csv files to be included in the release script:
 
-\--FIRST PROVIDE THE FILE USING THE FILE BROWSE BUTTON: This will copy the apex file into the workspace
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">--FIRST PROVIDE THE FILE USING THE FILE BROWSE BUTTON: This will copy the apex file into the workspace
 SOURCE|APEXEXECUTE|UpdateUniqueIntegrationIdsOnAccountFilters.apex
 --EXTRACT
-SOURCE|SOQLQUERY|"select NAME,OCE\_\_ISROUTE\_\_C,OCE\_\_TIMEZONE\_\_C,OCE\_\_UNIQUEINTEGRATIONID\_\_C from OCE\_\_AccountFilter\_\_c where OCE\_\_UniqueIntegrationID\_\_c <> ''"|OCE\_\_AccountFilter\_\_c.csv
-SOURCE|SOQLQUERY|"select OCE\_\_ACCOUNTFILTER\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C,OCE\_\_TYPE\_\_C,OCE\_\_UNIQUEINTEGRATIONID\_\_C from OCE\_\_AccountFilterSObject\_\_c where OCE\_\_ACCOUNTFILTER\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C <> ''"|OCE\_\_AccountFilterSObject\_\_c.csv
-SOURCE|SOQLQUERY|"select OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C,OCE\_\_COLUMNLABEL\_\_C,OCE\_\_COLUMNNAME\_\_C,OCE\_\_COLUMNTYPE\_\_C,OCE\_\_OPERATOR\_\_C,OCE\_\_POSITION\_\_C,OCE\_\_VALUE\_\_C,OCE\_\_UNIQUEINTEGRATIONID\_\_C from OCE\_\_AccountFilterCriteria\_\_c where OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C <> ''"|OCE\_\_AccountFilterCriteria\_\_c.csv
-SOURCE|SOQLQUERY|"select OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C,OCE\_\_COLUMNLABEL\_\_C,OCE\_\_COLUMNNAME\_\_C,OCE\_\_POSITION\_\_C,OCE\_\_UNIQUEINTEGRATIONID\_\_C from OCE\_\_AccountFilterColumn\_\_c where OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C <> ''"|OCE\_\_AccountFilterColumn\_\_c.csv
+SOURCE|SOQLQUERY|"select NAME,OCE__ISROUTE__C,OCE__TIMEZONE__C,OCE__UNIQUEINTEGRATIONID__C from OCE__AccountFilter__c where OCE__UniqueIntegrationID__c <> ''"|OCE__AccountFilter__c.csv
+SOURCE|SOQLQUERY|"select OCE__ACCOUNTFILTER__R.OCE__UNIQUEINTEGRATIONID__C,OCE__TYPE__C,OCE__UNIQUEINTEGRATIONID__C from OCE__AccountFilterSObject__c where OCE__ACCOUNTFILTER__R.OCE__UNIQUEINTEGRATIONID__C <> ''"|OCE__AccountFilterSObject__c.csv
+SOURCE|SOQLQUERY|"select OCE__ACCOUNTFILTERSOBJECT__R.OCE__UNIQUEINTEGRATIONID__C,OCE__COLUMNLABEL__C,OCE__COLUMNNAME__C,OCE__COLUMNTYPE__C,OCE__OPERATOR__C,OCE__POSITION__C,OCE__VALUE__C,OCE__UNIQUEINTEGRATIONID__C from OCE__AccountFilterCriteria__c where OCE__ACCOUNTFILTERSOBJECT__R.OCE__UNIQUEINTEGRATIONID__C <> ''"|OCE__AccountFilterCriteria__c.csv
+SOURCE|SOQLQUERY|"select OCE__ACCOUNTFILTERSOBJECT__R.OCE__UNIQUEINTEGRATIONID__C,OCE__COLUMNLABEL__C,OCE__COLUMNNAME__C,OCE__POSITION__C,OCE__UNIQUEINTEGRATIONID__C from OCE__AccountFilterColumn__c where OCE__ACCOUNTFILTERSOBJECT__R.OCE__UNIQUEINTEGRATIONID__C <> ''"|OCE__AccountFilterColumn__c.csv</pre>
+
+</div>
+
+</div>
 
 The filter of the SOQLs can be modified to extract only certain filters. This example is extracting only three account filters and their related data:
 
-\--FIRST PROVIDE THE FILE USING THE FILE BROWSE BUTTON: This will copy the apex file into the workspace
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">--FIRST PROVIDE THE FILE USING THE FILE BROWSE BUTTON: This will copy the apex file into the workspace
 SOURCE|APEXEXECUTE|UpdateUniqueIntegrationIdsOnAccountFilters.apex
 --EXTRACT
-SOURCE|SOQLQUERY|"select NAME,OCE\_\_ISROUTE\_\_C,OCE\_\_TIMEZONE\_\_C,OCE\_\_UNIQUEINTEGRATIONID\_\_C from OCE\_\_AccountFilter\_\_c where Name in ('Alle PFO DACH','Besuchsplan PFO DACH','Institutionen PFO DACH')"|OCE\_\_AccountFilter\_\_c.csv
-SOURCE|SOQLQUERY|"select OCE\_\_ACCOUNTFILTER\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C,OCE\_\_TYPE\_\_C,OCE\_\_UNIQUEINTEGRATIONID\_\_C from OCE\_\_AccountFilterSObject\_\_c where OCE\_\_ACCOUNTFILTER\_\_R.Name in ('Alle PFO DACH','Besuchsplan PFO DACH','Institutionen PFO DACH')"|OCE\_\_AccountFilterSObject\_\_c.csv
-SOURCE|SOQLQUERY|"select OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C,OCE\_\_COLUMNLABEL\_\_C,OCE\_\_COLUMNNAME\_\_C,OCE\_\_COLUMNTYPE\_\_C,OCE\_\_OPERATOR\_\_C,OCE\_\_POSITION\_\_C,OCE\_\_VALUE\_\_C,OCE\_\_UNIQUEINTEGRATIONID\_\_C from OCE\_\_AccountFilterCriteria\_\_c where OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_ACCOUNTFILTER\_\_R.Name in ('Alle PFO DACH','Besuchsplan PFO DACH','Institutionen PFO DACH')"|OCE\_\_AccountFilterCriteria\_\_c.csv
-SOURCE|SOQLQUERY|"select OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_UNIQUEINTEGRATIONID\_\_C,OCE\_\_COLUMNLABEL\_\_C,OCE\_\_COLUMNNAME\_\_C,OCE\_\_POSITION\_\_C,OCE\_\_UNIQUEINTEGRATIONID\_\_C from OCE\_\_AccountFilterColumn\_\_c where OCE\_\_ACCOUNTFILTERSOBJECT\_\_R.OCE\_\_ACCOUNTFILTER\_\_R.Name in ('Alle PFO DACH','Besuchsplan PFO DACH','Institutionen PFO DACH')"|OCE\_\_AccountFilterColumn\_\_c.csv
+SOURCE|SOQLQUERY|"select NAME,OCE__ISROUTE__C,OCE__TIMEZONE__C,OCE__UNIQUEINTEGRATIONID__C from OCE__AccountFilter__c where Name in ('Alle PFO DACH','Besuchsplan PFO DACH','Institutionen PFO DACH')"|OCE__AccountFilter__c.csv
+SOURCE|SOQLQUERY|"select OCE__ACCOUNTFILTER__R.OCE__UNIQUEINTEGRATIONID__C,OCE__TYPE__C,OCE__UNIQUEINTEGRATIONID__C from OCE__AccountFilterSObject__c where OCE__ACCOUNTFILTER__R.Name in ('Alle PFO DACH','Besuchsplan PFO DACH','Institutionen PFO DACH')"|OCE__AccountFilterSObject__c.csv
+SOURCE|SOQLQUERY|"select OCE__ACCOUNTFILTERSOBJECT__R.OCE__UNIQUEINTEGRATIONID__C,OCE__COLUMNLABEL__C,OCE__COLUMNNAME__C,OCE__COLUMNTYPE__C,OCE__OPERATOR__C,OCE__POSITION__C,OCE__VALUE__C,OCE__UNIQUEINTEGRATIONID__C from OCE__AccountFilterCriteria__c where OCE__ACCOUNTFILTERSOBJECT__R.OCE__ACCOUNTFILTER__R.Name in ('Alle PFO DACH','Besuchsplan PFO DACH','Institutionen PFO DACH')"|OCE__AccountFilterCriteria__c.csv
+SOURCE|SOQLQUERY|"select OCE__ACCOUNTFILTERSOBJECT__R.OCE__UNIQUEINTEGRATIONID__C,OCE__COLUMNLABEL__C,OCE__COLUMNNAME__C,OCE__POSITION__C,OCE__UNIQUEINTEGRATIONID__C from OCE__AccountFilterColumn__c where OCE__ACCOUNTFILTERSOBJECT__R.OCE__ACCOUNTFILTER__R.Name in ('Alle PFO DACH','Besuchsplan PFO DACH','Institutionen PFO DACH')"|OCE__AccountFilterColumn__c.csv</pre>
+
+</div>
+
+</div>
+
+<div class="confluence-information-macro confluence-information-macro-information">
 
 Step by step
+
+<span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span>
+
+<div class="confluence-information-macro-body">
 
 1.  Update Unique Integration Ids using the apex anonymous execution script.
 2.  Extract the csv files to be part of the release.
 
-Account filters integration
----------------------------
+</div>
+
+</div>
+
+## Account filters integration
 
 The following lines can be added to the PostReleaseScript.txt file to upsert the Account Filters:
 
-TARGET|BULKUPSERT|OCE\_\_AccountFilter\_\_c|{gitroot}data\\AccountFilter\\OCE\_\_AccountFilter\_\_c.csv|OCE\_\_UniqueIntegrationID\_\_c|3
-TARGET|BULKUPSERT|OCE\_\_AccountFilterSObject\_\_c|{gitroot}data\\AccountFilter\\OCE\_\_AccountFilterSObject\_\_c.csv|OCE\_\_UniqueIntegrationID\_\_c|3
-TARGET|BULKUPSERT|OCE\_\_AccountFilterCriteria\_\_c|{gitroot}data\\AccountFilter\\OCE\_\_AccountFilterCriteria\_\_c.csv|OCE\_\_UniqueIntegrationID\_\_c|3
-TARGET|BULKUPSERT|OCE\_\_AccountFilterColumn\_\_c|{gitroot}data\\AccountFilter\\OCE\_\_AccountFilterColumn\_\_c.csv|OCE\_\_UniqueIntegrationID\_\_c|35
-TARGET|APEXEXECUTE|{gitroot}apexscript\\AccountFilterSharing.apex
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">TARGET|BULKUPSERT|OCE__AccountFilter__c|{gitroot}data\AccountFilter\OCE__AccountFilter__c.csv|OCE__UniqueIntegrationID__c|3
+TARGET|BULKUPSERT|OCE__AccountFilterSObject__c|{gitroot}data\AccountFilter\OCE__AccountFilterSObject__c.csv|OCE__UniqueIntegrationID__c|3
+TARGET|BULKUPSERT|OCE__AccountFilterCriteria__c|{gitroot}data\AccountFilter\OCE__AccountFilterCriteria__c.csv|OCE__UniqueIntegrationID__c|3
+TARGET|BULKUPSERT|OCE__AccountFilterColumn__c|{gitroot}data\AccountFilter\OCE__AccountFilterColumn__c.csv|OCE__UniqueIntegrationID__c|35
+TARGET|APEXEXECUTE|{gitroot}apexscript\AccountFilterSharing.apex</pre>
+
+</div>
+
+</div>
 
 The last line of the script is assigning the Account Filters using an anonymous apex execution in the Target Org. This code will assign the account filters to Public Groups (but this can be reused for other Share objects):
 
-List<String> externalIds = new List<String>{
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">List<String> externalIds = new List<String>{
 'a1D0E000001yBguUAE',
 'a1D0E000001yBhTUAU',
 'a1D0E000001yBhYUAU',
@@ -237,7 +343,6 @@ List<String> externalIds = new List<String>{
 'a1D0E000001yC5BUAU'
 };
 Map<String, String> groupExternalMap = new Map<String, String>();
-
 
 List<String> groupNames = new List<String>{'PF AT PFO HO Reports', 'PF CH PFO HO Reports', 'PF DE PFO HO Reports','PF AT PFO Manager Reports', 'PF CH PFO Manager Reports', 'PF DE PFO Manager Reports','PF AT PFO Rep Reports', 'PF CH PFO Rep Reports', 'PF DE PFO Rep Reports'};
 
@@ -313,19 +418,17 @@ groupExternalMap.put('a1D0E000001yC5VUAU','PF DE PFO Rep Reports');
 groupExternalMap.put('a1D0E000001yC5BUAU','PF DE PFO Rep Reports');
 CreateShareRecords(externalIds, groupNames, groupExternalMap);
 
-
-
 void CreateShareRecords(List<String> externalIds, List<String> groupNames, Map<String, String> groupExternalMap)
 {
-    List<OCE\_\_AccountFilter\_\_c> accountFilterList = new List<OCE\_\_AccountFilter\_\_c> (\[SELECT ID, OCE\_\_UniqueIntegrationID\_\_c FROM OCE\_\_AccountFilter\_\_c WHERE OCE\_\_UniqueIntegrationID\_\_c in :externalIds \]);
+    List<OCE__AccountFilter__c> accountFilterList = new List<OCE__AccountFilter__c> ([SELECT ID, OCE__UniqueIntegrationID__c FROM OCE__AccountFilter__c WHERE OCE__UniqueIntegrationID__c in :externalIds ]);
     Map<String, ID> accountFilterMap = new Map<String, ID>();
 
-    for(OCE\_\_AccountFilter\_\_c acc : accountFilterList)
+    for(OCE__AccountFilter__c acc : accountFilterList)
     {
-        accountFilterMap.put(acc.OCE\_\_UniqueIntegrationID\_\_c, acc.ID);
+        accountFilterMap.put(acc.OCE__UniqueIntegrationID__c, acc.ID);
     }
 
-    List<Group> groupList = new List<Group>(\[SELECT ID, Name FROM Group WHERE Name in :groupNames \]);
+    List<Group> groupList = new List<Group>([SELECT ID, Name FROM Group WHERE Name in :groupNames ]);
     Map<String, ID> groupMap = new Map<String, ID>();
 
     for(Group grp : groupList)
@@ -333,14 +436,14 @@ void CreateShareRecords(List<String> externalIds, List<String> groupNames, Map<S
         groupMap.put(grp.Name, grp.ID);
     }
 
-    List<OCE\_\_AccountFilter\_\_Share> sharesToInsert = new List<OCE\_\_AccountFilter\_\_Share>();
+    List<OCE__AccountFilter__Share> sharesToInsert = new List<OCE__AccountFilter__Share>();
 
     for(String external : externalIds)
     {
         if(groupExternalMap.containsKey(external))
         {
             // Create new sharing object
-            OCE\_\_AccountFilter\_\_Share newShare = new OCE\_\_AccountFilter\_\_Share();
+            OCE__AccountFilter__Share newShare = new OCE__AccountFilter__Share();
 
             // Set the Id of record being shared
             newShare.ParentId = accountFilterMap.get(external);
@@ -358,49 +461,78 @@ void CreateShareRecords(List<String> externalIds, List<String> groupNames, Map<S
         }
     }
 
-    Database.SaveResult\[\] saveResultList = Database.insert(sharesToInsert, false);
-}
+    Database.SaveResult[] saveResultList = Database.insert(sharesToInsert, false);
+}</pre>
+
+</div>
+
+</div>
 
 In order to know exactly the manual sharing done on account filters the following SOQL could be used:
 
-select parent.OCE\_\_UniqueIntegrationID\_\_c, UserOrGroup.Name, RowCause from OCE\_\_AccountFilter\_\_Share where Parent.Name in ('Alle PFO DACH','Besuchsplan PFO DACH','Institutionen PFO DACH') and RowCause = 'Manual
+<div class="code panel pdl" style="border-width: 1px;">
 
-Custom Script
--------------
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">select parent.OCE__UniqueIntegrationID__c, UserOrGroup.Name, RowCause from OCE__AccountFilter__Share where Parent.Name in ('Alle PFO DACH','Besuchsplan PFO DACH','Institutionen PFO DACH') and RowCause = 'Manual</pre>
+
+</div>
+
+</div>
+
+## Custom Script
 
 Store in the source control the custom script to be maintained:
 
-TARGET|SOQLQUERY|"select Name, OCE\_\_IsActive\_\_c, OCE\_\_Type\_\_c, OCE\_\_UniqueIntegrationID\_\_c, OCE\_\_code\_\_c from OCE\_\_CustomScript\_\_c "|CustomScript.csv
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">TARGET|SOQLQUERY|"select Name, OCE__IsActive__c, OCE__Type__c, OCE__UniqueIntegrationID__c, OCE__code__c from OCE__CustomScript__c "|CustomScript.csv</pre>
+
+</div>
+
+</div>
 
 This script will delete the custom script in the Target Org and insert the csv stored in the source control to the Target Org:
 
-TARGET|SOQLQUERY|"SELECT id from OCE\_\_CustomScript\_\_c"|CustomScriptToDelete.csv
-TARGET|BULKDELETE|{gitroot}data\\CustomScript\\OCE\_\_CustomScript\_\_c|CustomScriptToDelete.csv
-TARGET|BULKUPSERT|{gitroot}data\\CustomScript\\OCE\_\_CustomScript\_\_c|CustomScript.csv|Id
+<div class="code panel pdl" style="border-width: 1px;">
 
-Rename Picklist API/Values
---------------------------
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">TARGET|SOQLQUERY|"SELECT id from OCE__CustomScript__c"|CustomScriptToDelete.csv
+TARGET|BULKDELETE|{gitroot}data\CustomScript\OCE__CustomScript__c|CustomScriptToDelete.csv
+TARGET|BULKUPSERT|{gitroot}data\CustomScript\OCE__CustomScript__c|CustomScript.csv|Id</pre>
+
+</div>
+
+</div>
+
+## Rename Picklist API/Values
 
 Save the apex script and provide it to DTK:
 
-**RenamePickListValues.apex**
+<div class="code panel pdl" style="border-width: 1px;">
 
-//Anonymous apex to rename picklist values and api names to be disabled when importing the correct ones.
-String picklistapiname = 'Account.OCE\_\_Specialty\_\_c';
+<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**RenamePickListValues.apex**</div>
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">//Anonymous apex to rename picklist values and api names to be disabled when importing the correct ones.
+String picklistapiname = 'Account.OCE__Specialty__c';
 MetadataService.MetadataPort service = new MetadataService.MetadataPort();   
-service.SessionHeader = new MetadataService.SessionHeader\_element();
+service.SessionHeader = new MetadataService.SessionHeader_element();
 service.SessionHeader.sessionId = UserInfo.getSessionId();
-service.timeout\_x = 120000;
+service.timeout_x = 120000;
 
-
-MetadataService.CustomField customField = (MetadataService.CustomField) service.readMetadata('CustomField', new String\[\] { picklistapiname}).getRecords()\[0\];
+MetadataService.CustomField customField = (MetadataService.CustomField) service.readMetadata('CustomField', new String[] { picklistapiname}).getRecords()[0];
 
 // For each on: customField > Get valueset > Get valueSetDefinition > get values
 Integer i = 0;
 for(MetadataService.CustomValue objCustomValue : customField.valueSet.valueSetDefinition.value){
     objCustomValue.fullName = 'ZZ' + String.valueOf(i) + objCustomValue.fullName;
     objCustomValue.label = 'ZZ' + String.valueOf(i) + objCustomValue.label;
-    objCustomValue.default\_x = false;
+    objCustomValue.default_x = false;
     objCustomValue.isActive = true;
     i++;
 }
@@ -415,11 +547,46 @@ for (MetadataService.SaveResult objResult : lstResults) {
     }
     else {                       
         if(objResult.errors.size() > 0){
-        System.debug('eror : ' + objResult.errors\[0\].message);
+        System.debug('eror : ' + objResult.errors[0].message);
         }
     }
 }
 
+</pre>
+
+</div>
+
+</div>
+
 This script will update the picklist api names and values of the desired field:
 
-TARGET|APEXEXECUTE|RenamePickListValues.apex
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">TARGET|APEXEXECUTE|RenamePickListValues.apex</pre>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="pageSection group">
+
+<div class="pageSectionHeader">
+
+## Attachments:
+
+</div>
+
+<div class="greybox" align="left">![](images/icons/bullet_blue.gif) [image2019-9-12_17-29-24.png](attachments/309660167/309660168.png) (image/png)  
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
