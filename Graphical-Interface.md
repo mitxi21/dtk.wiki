@@ -5,7 +5,7 @@ The **Deployment Tool Kit** (DTK) is divided in frames. It contains 4 main frame
 
 The application has a main frame, this will remain opened, and lets the user reach the different functionalities:
 
-![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660165.png)
+(![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660165.png))
 
 **Org Management:**
 
