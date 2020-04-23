@@ -6,7 +6,9 @@ DTK is a standalone application written in Python relying on Salesforce DX. It t
 
 https://developer.salesforce.com/platform/dx
 
-Install SFDX using the installer or using NPM. The recommendation is to use NPM install as it doesn't require admin permissions to install and upgrade SFDX.
+Windows: Install SFDX using the installer or using NPM. The recommendation is to use NPM install as it doesn't require admin permissions to install and upgrade SFDX.
+
+MacOS: Install SFDX using the installer: https://developer.salesforce.com/tools/sfdxcli
 
 NPM installer can be found on: https://nodejs.org/en/
 
