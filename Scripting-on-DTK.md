@@ -710,7 +710,7 @@ ThIs instruction make possible the execution of apex code from a local file. Ape
 
 </div>
 
-An example execution**: **
+An example execution:
 
 <div class="code panel pdl" style="border-width: 1px;">
 
