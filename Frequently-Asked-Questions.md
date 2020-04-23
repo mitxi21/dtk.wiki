@@ -4,7 +4,7 @@
 
 **How can I update DTK. Will I lose any data?**
 
-You can always download the latest DTK version from this Confluence space. It comes in two flavours, one without terminal and other with terminal for debugg purposes. (dtk.py and dtk_ts.py). You can just replace the old dtk.py file with the new one. <u><span style="color: rgb(0,51,102);">All configuration and data will remain untouched and safe</span></u> as it is saved in .dtk and .dtk_config folders in your Users/<Username> folder in your machine.
+You can always download the latest DTK version from this Confluence space. It comes in two flavours, one without terminal and other with terminal for debug purposes. (dtk.exe and dtk_ts.exe). You can just replace the old dtk.py file with the new one. <u><span style="color: rgb(0,51,102);">All configuration and data will remain untouched and safe</span></u> as it is saved in .dtk and .dtk_config folders in your Users/<Username> folder in your machine.
 
 **<DTK Feature> is not working, but i don't receive any error feedback or log from it.**
 
