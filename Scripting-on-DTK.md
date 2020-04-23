@@ -175,7 +175,7 @@ _If we launch this instrucction:_
 
 <div class="code panel pdl" style="border-width: 1px;">
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**REPLACE Example Scriptline**</div>
+**REPLACE Example Scriptline**
 
 <div class="codeContent panelContent pdl">
 
@@ -245,7 +245,7 @@ _The file is now ready for deploy in the QA environment._ ## **COPY:** The purpo
 
 <div class="code panel pdl" style="border-width: 1px;">
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**Copy Structure**</div>
+**Copy Structure**
 
 <div class="codeContent panelContent pdl">
 
@@ -257,7 +257,7 @@ _The file is now ready for deploy in the QA environment._ ## **COPY:** The purpo
 
 <div class="confluence-information-macro confluence-information-macro-information">result_file<span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span>
 
-<div class="confluence-information-macro-body"><result_file>**can exist or not**, it will be created as a copy of <target_compare_file>with the updated copied values</target_compare_file></result_file></div>
+<result_file>**can exist or not**, it will be created as a copy of <target_compare_file>with the updated copied values</target_compare_file></result_file>
 
 </div>
 
@@ -421,7 +421,7 @@ _If we launch this script line:_
 
 <div class="code panel pdl" style="border-width: 1px;">
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**COPY Example Scriptline**</div>
+**COPY Example Scriptline**
 
 <div class="codeContent panelContent pdl">
 
@@ -485,7 +485,7 @@ _The file is updated with an external Id now._ ## **2\. Data Processing:** ## **
 
 <div class="code panel pdl" style="border-width: 1px;">
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**SOQLQUERY Structure**</div>
+**SOQLQUERY Structure**
 
 <div class="codeContent panelContent pdl">
 
@@ -521,7 +521,7 @@ _After executing this scriptline a **Rating.csv** file will be created with this
 
 <div class="code panel pdl" style="border-width: 1px;">
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**BULKDELETE Structure**</div>
+**BULKDELETE Structure**
 
 <div class="codeContent panelContent pdl">
 
@@ -579,7 +579,7 @@ An example execution can be:
 
 <div class="code panel pdl" style="border-width: 1px;">
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**BULKDELETE Example Scriptline**</div>
+**BULKDELETE Example Scriptline**
 
 <div class="codeContent panelContent pdl">
 
@@ -589,7 +589,8 @@ An example execution can be:
 
 </div>
 
-## **BULKUPSERT:** ThIs instruction make possible the bulk upsert of records in a Salesforce environment.
+**BULKUPSERT:** 
+This instruction make possible the bulk upsert of records in a Salesforce environment.
 
 <div class="code panel pdl" style="border-width: 1px;">
 
@@ -681,7 +682,7 @@ An example execution can be:
 
 <div class="code panel pdl" style="border-width: 1px;">
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**BULKUPSERT Example Scriptline**</div>
+**BULKUPSERT Example Scriptline**
 
 <div class="codeContent panelContent pdl">
 
@@ -691,11 +692,15 @@ An example execution can be:
 
 </div>
 
-## **RECORDCREATE / RECORDDELETE / RECORDUPDATE:** Coming soon. Meanwhile BULKUPSERT & BULKDELETE can be used instead. ## **3\. Other** ## **APEXEXECUTE:** ThIs instruction make possible the execution of apex code from a local file. Apex executions will ocur sequencially.
+**RECORDCREATE / RECORDDELETE / RECORDUPDATE:**
+Coming soon. Meanwhile BULKUPSERT & BULKDELETE can be used instead.
+
+**APEXEXECUTE:**
+ThIs instruction make possible the execution of apex code from a local file. Apex executions will occur sequentially.
 
 <div class="code panel pdl" style="border-width: 1px;">
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**APEXEXECUTE Structure**</div>
+**APEXEXECUTE Structure**
 
 <div class="codeContent panelContent pdl">
 
@@ -719,7 +724,8 @@ An example execution**: **
 
 </div>
 
-## **DEPLOYZIP:** Coming soon.</wait_time></id_column></sobject_name></wait_time></sobject_name></result_file></source_compare_file></target_compare_file></result_file></target_compare_file></source_compare_file></match_column></result_file></target_column></source_compare_file></source_column></target_compare_file></source_compare_file></match_column></source_compare_file></replace_file></replace></target_compare_file></replace_column></replace_file></replace_column></variable_name></file></file_name></div>
+**DEPLOYZIP:**
+Coming soon.
 
 </div>
 
