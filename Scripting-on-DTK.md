@@ -714,7 +714,7 @@ An example execution:
 
 <div class="code panel pdl" style="border-width: 1px;">
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**APEXEXECUTE Example Scriptline**</div>
+**APEXEXECUTE Example Scriptline**
 
 <div class="codeContent panelContent pdl">
 
