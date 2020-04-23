@@ -5,7 +5,7 @@ The **Deployment Tool Kit** (DTK) is divided in frames. It contains 4 main frame
 
 The application has a main frame, this will remain opened, and lets the user reach the different functionalities:
 
-![](attachments/309660127/309660165.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660165.png)
 
 **Org Management:**
 
@@ -22,7 +22,7 @@ The application has a main frame, this will remain opened, and lets the user rea
 
 This Main windows tool bar gives access to the **Edit Menu**, containing **Settings** and **some customization**.
 
-![](attachments/309660127/309660164.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660164.png)
 
   
 
@@ -31,7 +31,7 @@ This Main windows tool bar gives access to the **Edit Menu**, containing **Setti
 
 The Settings menu contains parameters and default values.
 
-![](attachments/309660127/309660152.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660152.png)
 
   
 
@@ -62,7 +62,7 @@ Both Templates frames has the same interface, this being divided in two tabs: **
 
   
 
-![](attachments/309660127/309660146.png)![](attachments/309660127/309660145.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660146.png)![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660145.png)
 
   
 
@@ -82,7 +82,7 @@ _Pro Tip: This information is saved in JSON format in **metadataTemplates.json**
 
 **SOQL Templates:**
 
-![](attachments/309660127/309660144.png)![](attachments/309660127/309660143.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660144.png)![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660143.png)
 
 SOQL Templates can be used in the **Retrieve** module in the Export Tab. This templates lets the user save some useful queries in the DTK that he may use frequently to extract some data.
 
@@ -99,13 +99,13 @@ _Pro Tip: This information is saved in JSON format in **SOQLTemplates.json** fil
 
 Clicking on the _**Organization Management** → **Organizations Button**_ in the **Main Frame** we find the Organizations Frame:
 
-![](attachments/309660127/309660142.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660142.png)
 
 This frame has 4 tabs
 
 **Add Organization:** This tab lets the user add a new Salesforce organization into the DTK.
 
-![](attachments/309660127/309660141.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660141.png)
 
 Organization: Name of Organization entry.
 
@@ -125,7 +125,7 @@ Post-deploy Script: Default location for the Post-deploy script. This script is 
 
 **Manage Organizations:** This tab lets the user edit the added organizations settings.
 
-![](attachments/309660127/309660140.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660140.png)
 
 This frame presents same fields as in Add Organization but with the purpose of letting the user Update or Delete an Organization.
 
@@ -137,7 +137,7 @@ Delete button: This button will delete the selected Organization.
 
 **Add Sandbox:**
 
-![](attachments/309660127/309660138.png)![](attachments/309660127/309660137.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660138.png)![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660137.png)
 
 This tab lets the user create Sandboxes in the DTK app.
 
@@ -187,7 +187,7 @@ Show SFDX Alias List button: this button will show all Auth conexions user has i
 
 **Manage Sandboxes:** 
 
-**![](attachments/309660127/309660136.png)**
+**![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660136.png)**
 
 This tab Lists the saved Sandboxes for each Organization and lets the user Open then in browser already loged in or delete the conexion and entry **from DTK.**
 
@@ -204,7 +204,7 @@ Delete Sandbox button: Will delete the **sandbox entry in DTK.**
 3- Retrieve Frame
 =================
 
-![](attachments/309660127/309660135.png)![](attachments/309660127/309660132.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660135.png)![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660132.png)
 
 This frame will let the user extract Metadata and Data from Salesforce Environments. It will use the API version selected in the Settings.
 
@@ -282,7 +282,7 @@ Deploy Frame has two tabs:
 
   
 
-![](attachments/309660127/309660130.png)![](attachments/309660127/309660131.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660130.png)![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660131.png)
 
 Organization: lets the user select the target Organization.
 
@@ -389,7 +389,7 @@ Refresh Log button: this will launch a SFDX report command in order to receive s
 
   
 
-![](attachments/309660127/309660129.png)![](attachments/309660127/309660128.png)
+![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660129.png)![](https://github.com/mitxi21/dtk/blob/master/doc//309660127/309660128.png)
 
 Organization: lets the user select the target Organization.
 
