@@ -7,6 +7,8 @@ The application has a main frame, this will remain opened, and lets the user rea
 
 ![](https://github.com/mitxi21/dtk/blob/master/doc/309660127/309660165.png)
 
+![](https://github.com/mitxi21/dtk/master/doc/309660127/309660165.png)
+
 **Org Management:**
 
 *   Organizations: It will open the Organization Frame, where the user can manage the different salesforce environments and sandboxes.
