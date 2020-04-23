@@ -594,7 +594,7 @@ This instruction make possible the bulk upsert of records in a Salesforce enviro
 
 <div class="code panel pdl" style="border-width: 1px;">
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**BULKUPSERT Structure**</div>
+**BULKUPSERT Structure**
 
 <div class="codeContent panelContent pdl">
 
