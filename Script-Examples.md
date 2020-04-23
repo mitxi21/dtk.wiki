@@ -4,16 +4,6 @@
 
 <div id="main-header">
 
-<div id="breadcrumb-section">
-
-1.  <span>[DTK](index.html)</span>
-2.  <span>[Deployment Tool Kit](Deployment-Tool-Kit_309660126.html)</span>
-3.  <span>[Scripting on DTK](Scripting-on-DTK_309660166.html)</span>
-
-</div>
-
-# <span id="title-text">DTK : DTK Premade Scripts</span>
-
 </div>
 
 <div id="content" class="view">
@@ -219,7 +209,7 @@ Step by step
 
 </div>
 
-<span class="confluence-embedded-file-wrapper">![](attachments/309660167/309660168.png)</span>
+<span class="confluence-embedded-file-wrapper">![](https://github.com/mitxi21/dtk/blob/master/doc/attachments/309660167/309660168.png)</span>
 
 ## Account filters extraction
 
@@ -573,15 +563,6 @@ This script will update the picklist api names and values of the desired field:
 </div>
 
 <div class="pageSection group">
-
-<div class="pageSectionHeader">
-
-## Attachments:
-
-</div>
-
-<div class="greybox" align="left">![](images/icons/bullet_blue.gif) [image2019-9-12_17-29-24.png](attachments/309660167/309660168.png) (image/png)  
-</div>
 
 </div>
 
