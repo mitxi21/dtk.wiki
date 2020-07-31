@@ -755,11 +755,11 @@ This instruction make possible the execution of system commands
 
 <div class="code panel pdl" style="border-width: 1px;">
 
-**CMDEXECUTEStructure**
+**CMDEXECUTE Structure**
 
 <div class="codeContent panelContent pdl">
 
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">CMDEXECUTE|<command></pre>
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">CMDEXECUTE|command</pre>
 
 </div>
 
