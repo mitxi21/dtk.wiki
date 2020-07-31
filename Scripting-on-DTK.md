@@ -119,7 +119,7 @@ It may seem a little complex, but for that we will give an applied example: _The
 
 <tr>
 
-<td class="highlight-red confluenceTd" data-highlight-colour="red" style="text-align: center;">OCE__ActivityHistoryUserObjectSelection__c</td>
+<td class="highlight-red confluenceTd" data-highlight-colour="red" style="text-align: center;">CustomSettingObject</td>
 
 <td class="highlight-red confluenceTd" data-highlight-colour="red" style="text-align: center;"><span style="color: rgb(153,51,102);" title="">**a1N0E000000UxlSUAS**</span></td>
 
@@ -129,13 +129,13 @@ It may seem a little complex, but for that we will give an applied example: _The
 
 <td colspan="1" style="text-align: center;" class="confluenceTd"></td>
 
-<td class="highlight-blue confluenceTd" colspan="1" data-highlight-colour="blue" style="text-align: center;"><span style="color: rgb(51,153,102);">**IQVIA_REP**</span></td>
+<td class="highlight-blue confluenceTd" colspan="1" data-highlight-colour="blue" style="text-align: center;"><span style="color: rgb(51,153,102);">**USER**</span></td>
 
 <td class="highlight-blue confluenceTd" colspan="1" data-highlight-colour="blue" style="text-align: center;"><span style="color: rgb(255,102,0);">**a1N0E000000UxlSUAR**</span></td>
 
 <td colspan="1" style="text-align: center;" class="confluenceTd"></td>
 
-<td class="highlight-yellow confluenceTd" colspan="1" data-highlight-colour="yellow" style="text-align: center;">**<span style="color: rgb(51,153,102);">IQVIA_REP</span>**</td>
+<td class="highlight-yellow confluenceTd" colspan="1" data-highlight-colour="yellow" style="text-align: center;">**<span style="color: rgb(51,153,102);">USER</span>**</td>
 
 <td class="highlight-yellow confluenceTd" colspan="1" data-highlight-colour="yellow" style="text-align: center;">**<span style="color: rgb(255,0,255);">0051r000007n44xAAA</span>**</td>
 
@@ -143,7 +143,7 @@ It may seem a little complex, but for that we will give an applied example: _The
 
 <tr>
 
-<td class="highlight-red confluenceTd" data-highlight-colour="red" style="text-align: center;">OCE__ActivityHistoryUserObjectSelection__c</td>
+<td class="highlight-red confluenceTd" data-highlight-colour="red" style="text-align: center;">CustomSettingObject</td>
 
 <td class="highlight-red confluenceTd" data-highlight-colour="red" style="text-align: center;"><span style="color: rgb(255,102,0);" title="">**a1N0E000000UxlSUAR**</span></td>
 
@@ -153,13 +153,13 @@ It may seem a little complex, but for that we will give an applied example: _The
 
 <td colspan="1" style="text-align: center;" class="confluenceTd"></td>
 
-<td class="highlight-blue confluenceTd" colspan="1" data-highlight-colour="blue" style="text-align: center;">**<span style="color: rgb(0,0,255);">IQVIA_DM</span>**</td>
+<td class="highlight-blue confluenceTd" colspan="1" data-highlight-colour="blue" style="text-align: center;">**<span style="color: rgb(0,0,255);">MANAGER</span>**</td>
 
 <td class="highlight-blue confluenceTd" colspan="1" data-highlight-colour="blue" style="text-align: center;"><span style="color: rgb(153,51,102);">**a1N0E000000UxlSUAS**</span></td>
 
 <td colspan="1" style="text-align: center;" class="confluenceTd"></td>
 
-<td class="highlight-yellow confluenceTd" colspan="1" data-highlight-colour="yellow" style="text-align: center;"><span style="color: rgb(0,0,255);">**IQVIA_DM**</span></td>
+<td class="highlight-yellow confluenceTd" colspan="1" data-highlight-colour="yellow" style="text-align: center;"><span style="color: rgb(0,0,255);">**MANAGER**</span></td>
 
 <td class="highlight-yellow confluenceTd" colspan="1" data-highlight-colour="yellow" style="text-align: center;"><span style="color: rgb(255,0,255);">**0051r000007n44xAAB**</span></td>
 
@@ -213,7 +213,7 @@ _It will replace those QA Ids in the CustomSettingsMigration file:_
 
 <tr>
 
-<td class="highlight-green confluenceTd" data-highlight-colour="green" style="text-align: center;">OCE__ActivityHistoryUserObjectSelection__c</td>
+<td class="highlight-green confluenceTd" data-highlight-colour="green" style="text-align: center;">CustomSettingObject</td>
 
 <td class="highlight-green confluenceTd" data-highlight-colour="green" style="text-align: center;"><span style="color: rgb(255,0,255);">**<span title="">0051r000007n44xAAA</span>**</span></td>
 
@@ -225,7 +225,7 @@ _It will replace those QA Ids in the CustomSettingsMigration file:_
 
 <tr>
 
-<td class="highlight-green confluenceTd" data-highlight-colour="green" style="text-align: center;">OCE__ActivityHistoryUserObjectSelection__c</td>
+<td class="highlight-green confluenceTd" data-highlight-colour="green" style="text-align: center;">CustomSettingObject</td>
 
 <td class="highlight-green confluenceTd" data-highlight-colour="green" style="text-align: center;"><span style="color: rgb(255,0,255);">**<span title="">0051r000007n44xAAB</span>**</span></td>
 
@@ -293,7 +293,7 @@ It may seem a little complex, but for that we will give an applied example: _The
 
 <div class="codeContent panelContent pdl">
 
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">SELECT Id, Name, OCE__ProductCode__c, OCE__UniqueIntegrationId__c FROM OCE__Product__C</pre>
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: sql; gutter: false; theme: Confluence" data-theme="Confluence">SELECT Id, Name, FieldCode, ExternalIdFROM Product__c</pre>
 
 </div>
 
@@ -335,7 +335,7 @@ _In this example case <**source_compare_file**> and <**target_compare_file**> wi
 
 <th class="highlight-blue confluenceTh" colspan="1" data-highlight-colour="blue" style="text-align: center;"><span style="color: rgb(255,102,0);">Name</span><span style="color: rgb(255,102,0);"></span></th>
 
-<th class="highlight-blue confluenceTh" colspan="1" data-highlight-colour="blue" style="text-align: center;"><span style="color: rgb(255,102,0);">OCE__ProductCode__c</span><span style="color: rgb(255,102,0);"></span></th>
+<th class="highlight-blue confluenceTh" colspan="1" data-highlight-colour="blue" style="text-align: center;"><span style="color: rgb(255,102,0);">FieldCode</span><span style="color: rgb(255,102,0);"></span></th>
 
 <th class="highlight-blue confluenceTh" colspan="1" data-highlight-colour="blue" style="text-align: center;">ExternalId</th>
 
