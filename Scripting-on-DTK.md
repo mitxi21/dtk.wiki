@@ -750,6 +750,34 @@ An example execution:
 
 </div>
 
+**CMDEXECUTE:**
+This instruction make possible the execution of system commands
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+**CMDEXECUTEStructure**
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">CMDEXECUTE|<command></pre>
+
+</div>
+
+</div>
+
+An example execution:
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+**CMDEXECUTE Example Scriptline**
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">CMDEXECUTE|powershell {gitroot}/objects</pre>
+
+</div>
+
+</div>
 
 </div>
 
