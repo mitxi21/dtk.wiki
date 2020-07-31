@@ -725,7 +725,34 @@ An example execution:
 </div>
 
 **DEPLOYZIP:**
-Coming soon.
+This command allows a script to deploy a zipped metadata package.
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+**DEPLOYZIP Structure**
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SOURCE/TARGET|DEPLOYZIP|<file_name>|<test_level>|<check_only>|<ignore_warnings>|<ignore_errors>|<wait_time></pre>
+
+</div>
+
+</div>
+
+An example execution:
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+**DEPLOYZIP Example Scriptline**
+
+<div class="codeContent panelContent pdl">
+
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">TARGET|DEPLOYZIP|{gitroot}data\PrimalDeploy\AdminPermission.zip|RunLocalTests|NO|NO|NO|-1</pre>
+
+</div>
+
+</div>
+
 
 </div>
 
