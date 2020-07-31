@@ -57,7 +57,7 @@ The purpose of this instruction is to replace information from column <replace\_
 
 <tr>
 
-<td class="confluenceTd">FILE|REPLACE|<replace_file>|<source_compare_file|<target_compare_file>|<replace_column>|**<span style="color: rgb(255,0,0);">Id+Name</span>**</replace_column></source_compare_file|<target_compare_file></replace_file></td>
+<td class="confluenceTd">FILE|REPLACE|replace_file|source_compare_file|target_compare_file|replace_column|Id+Name
 
 </tr>
 
@@ -287,7 +287,7 @@ This will copy the contents of Name & Type concatenated into rows where the Id a
 
 </div>
 
-It may seem a little complex, but for that we will give an applied example: _The development want to update the OCE__Product__C object data with external ids in their environment, so the management of data is easier and cross-environments. _ _OCE__UniqueIntegrationId__C is empty and is the field they want to update with some value. They are thinking that it would be nice that this external id is generated based on a concatenation of the Name and the OCE__ProductCode__c _ _They extract with this query a csv file containing Product fields. We will call the csv file _
+It may seem a little complex, but for that we will give an applied example: _The development want to update the an object data with external ids in their environment, so the management of data is easier and cross-environments. _ _external id is empty and is the field they want to update with some value. They are thinking that it would be nice that this external id is generated based on a concatenation of the Name and the code field _ _They extract with this query a csv file containing Product fields. We will call the csv file _
 
 <div class="code panel pdl" style="border-width: 1px;">
 
@@ -325,9 +325,9 @@ _In this example case <**source_compare_file**> and <**target_compare_file**> wi
 
 <th class="highlight-red confluenceTh" data-highlight-colour="red" style="text-align: center;">Name</th>
 
-<th class="highlight-red confluenceTh" data-highlight-colour="red" style="text-align: center;">OCE__ProductCode__c</th>
+<th class="highlight-red confluenceTh" data-highlight-colour="red" style="text-align: center;">CodeField</th>
 
-<th class="highlight-red confluenceTh" colspan="1" data-highlight-colour="red" style="text-align: center;">OCE__UniqueIntegrationId__C</th>
+<th class="highlight-red confluenceTh" colspan="1" data-highlight-colour="red" style="text-align: center;">ExternalId</th>
 
 <th colspan="1" style="text-align: center;" class="confluenceTh"></th>
 
@@ -337,7 +337,7 @@ _In this example case <**source_compare_file**> and <**target_compare_file**> wi
 
 <th class="highlight-blue confluenceTh" colspan="1" data-highlight-colour="blue" style="text-align: center;"><span style="color: rgb(255,102,0);">OCE__ProductCode__c</span><span style="color: rgb(255,102,0);"></span></th>
 
-<th class="highlight-blue confluenceTh" colspan="1" data-highlight-colour="blue" style="text-align: center;">OCE__UniqueIntegrationId__C</th>
+<th class="highlight-blue confluenceTh" colspan="1" data-highlight-colour="blue" style="text-align: center;">ExternalId</th>
 
 <th colspan="1" style="text-align: center;" class="confluenceTh"></th>
 
@@ -345,9 +345,9 @@ _In this example case <**source_compare_file**> and <**target_compare_file**> wi
 
 <th class="highlight-yellow confluenceTh" colspan="1" data-highlight-colour="yellow" style="text-align: center;">Name</th>
 
-<th class="highlight-yellow confluenceTh" colspan="1" data-highlight-colour="yellow" style="text-align: center;">OCE__ProductCode__c</th>
+<th class="highlight-yellow confluenceTh" colspan="1" data-highlight-colour="yellow" style="text-align: center;">CodeField</th>
 
-<th class="highlight-yellow confluenceTh" colspan="1" data-highlight-colour="yellow" style="text-align: center;"><span style="color: rgb(255,0,0);">OCE__UniqueIntegrationId__C</span><span style="color: rgb(255,0,0);"><target_column></target_column></span></th>
+<th class="highlight-yellow confluenceTh" colspan="1" data-highlight-colour="yellow" style="text-align: center;"><span style="color: rgb(255,0,0);">ExternalId</span><span style="color: rgb(255,0,0);"><target_column></target_column></span></th>
 
 </tr>
 
@@ -425,7 +425,7 @@ _If we launch this script line:_
 
 <div class="codeContent panelContent pdl">
 
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">FILE|COPY|Product.csv|ProductExtract.csv|ProductExtract.csv|Name+OCE__ProductCode__c|OCE__UniqueIntegrationID__c|Id</pre>
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">FILE|COPY|Product.csv|ProductExtract.csv|ProductExtract.csv|Name+CodeField|ExternalId|Id</pre>
 
 </div>
 
@@ -449,9 +449,9 @@ _The <result_file>after execution appears as:_
 
 <th class="highlight-green confluenceTh" data-highlight-colour="green" style="text-align: center;" title="Color de fondo: Verde">Name</th>
 
-<th class="highlight-green confluenceTh" data-highlight-colour="green" style="text-align: center;" title="Color de fondo: Verde">OCE__ProductCode__c</th>
+<th class="highlight-green confluenceTh" data-highlight-colour="green" style="text-align: center;" title="Color de fondo: Verde">CodeField</th>
 
-<th class="highlight-green confluenceTh" colspan="1" data-highlight-colour="green" style="text-align: center;" title="Color de fondo: Verde">OCE__UniqueIntegrationId__C</th>
+<th class="highlight-green confluenceTh" colspan="1" data-highlight-colour="green" style="text-align: center;" title="Color de fondo: Verde">ExternalId</th>
 
 </tr>
 
@@ -489,7 +489,7 @@ _The file is updated with an external Id now._ ## **2\. Data Processing:** ## **
 
 <div class="codeContent panelContent pdl">
 
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SOURCE/TARGET|SOQLQUERY|<soql_query>|<file_name></file_name></soql_query></pre>
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SOURCE/TARGET|SOQLQUERY|soql_query|file_name
 
 </div>
 
@@ -499,11 +499,11 @@ SOURCE/TARGET will determine the sandbox where the query will be executed.
 
 <div class="confluence-information-macro confluence-information-macro-information">result_file<span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span>
 
-<div class="confluence-information-macro-body"><soql_query>has to be between double quotes.</soql_query></div>
+<div class="confluence-information-macro-body">soql_query has to be between double quotes.</div>
 
 </div>
 
-An example would be the following: _Dev team wants to extract OCE__Rating__c object to compare it to a file they are maintaining with the correct ratings._
+An example would be the following: _Dev team wants to extract rating object to compare it to a file they are maintaining with the correct ratings._
 
 <div class="code panel pdl" style="border-width: 1px;">
 
@@ -511,7 +511,7 @@ An example would be the following: _Dev team wants to extract OCE__Rating__c obj
 
 <div class="codeContent panelContent pdl">
 
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SOURCE|SOQLQUERY|"select, Name, OCE__FieldName__c, OCE__JsonData__c, OCE__JsonMetadata__c, OCE__Label__c, OCE__UniqueIntegrationID__c from OCE__Rating__c"|Rating.csv</pre>
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SOURCE|SOQLQUERY|"select, Name, field1, jsondata from rating"|Rating.csv</pre>
 
 </div>
 
@@ -525,7 +525,7 @@ _After executing this scriptline a **Rating.csv** file will be created with this
 
 <div class="codeContent panelContent pdl">
 
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SOURCE/TARGET|BULKDELETE|<sobject_name>|<file_name>|<wait_time></wait_time></file_name></sobject_name></pre>
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SOURCE/TARGET|BULKDELETE|sobject_name|file_name|wait_time</pre>
 
 </div>
 
@@ -583,7 +583,7 @@ An example execution can be:
 
 <div class="codeContent panelContent pdl">
 
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">TARGET|BULKDELETE|OCE__CustomSettingsMigration__c|CustomSettingsToDelete.csv|3</pre>
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">TARGET|BULKDELETE|customsettings|CustomSettingsToDelete.csv|3</pre>
 
 </div>
 
@@ -598,13 +598,13 @@ This instruction make possible the bulk upsert of records in a Salesforce enviro
 
 <div class="codeContent panelContent pdl">
 
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SOURCE/TARGET|BULKUPSERT|<sobject_name>|<file_name>|<id_column>|<wait_time></wait_time></id_column></file_name></sobject_name></pre>
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">SOURCE/TARGET|BULKUPSERT|sobject_name|file_name|id_column|wait_time</pre>
 
 </div>
 
 </div>
 
-<sobject_name>should be filled with the complete sobject name. <id_column>the column name of the external ID. <wait_time>let's the user choose the time in minutes that console is going to wait for the process to finish. As the DTK scripting language is going to execute line by line we recommend introducing a time that would last longer than the estimate execution. As soon as the process is finished the console will unlock regardless of the resting waiting time, and will continue with the next execution. Example BULKUPSERT csv file:
+sobject_name should be filled with the complete sobject name. id_column the column name of the external ID. wait_time let's the user choose the time in minutes that console is going to wait for the process to finish. As the DTK scripting language is going to execute line by line we recommend introducing a time that would last longer than the estimate execution. As soon as the process is finished the console will unlock regardless of the resting waiting time, and will continue with the next execution. Example BULKUPSERT csv file:
 
 <div class="table-wrap">
 
@@ -620,7 +620,7 @@ This instruction make possible the bulk upsert of records in a Salesforce enviro
 
 <th colspan="1" class="confluenceTh">Type</th>
 
-<th colspan="1" class="confluenceTh">OCE__UniqueIntegrationId__c</th>
+<th colspan="1" class="confluenceTh">ExternalId</th>
 
 </tr>
 
@@ -686,14 +686,11 @@ An example execution can be:
 
 <div class="codeContent panelContent pdl">
 
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">TARGET|BULKUPSERT|TestObject__c|TestData.csv|OCE__UniqueIntegrationId__c|3</pre>
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">TARGET|BULKUPSERT|TestObject__c|TestData.csv|ExternalId|3</pre>
 
 </div>
 
 </div>
-
-**RECORDCREATE / RECORDDELETE / RECORDUPDATE:**
-Coming soon. Meanwhile BULKUPSERT & BULKDELETE can be used instead.
 
 **APEXEXECUTE:**
 ThIs instruction make possible the execution of apex code from a local file. Apex executions will occur sequentially.
